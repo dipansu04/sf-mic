@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Sales Floor - microphone</title>
+<title>RM Mock Call - microphone</title>
 <style>
   body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 0 32px; box-sizing: border-box; font: 17px/1.5 system-ui, sans-serif; color: #222; }
   h1 { margin: 0; font-size: 26px; }
@@ -15,7 +15,7 @@
 </head>
 <body>
   <h1>Microphone</h1>
-  <p id="status">Connecting to Sales Floor.</p>
+  <p id="status">Connecting to RM Mock Call.</p>
   <button id="go" disabled>Start microphone</button>
   <div class="bar"><i id="level"></i></div>
 <script>
@@ -41,7 +41,7 @@
   });
 
   if (window.opener) window.opener.postMessage({ type: 'ready' }, '*');
-  else status.textContent = 'Open Sales Floor first. This window opens from there.';
+  else status.textContent = 'Open RM Mock Call first. This window opens from there.';
   setInterval(function () { if (window.opener && window.opener.closed) window.close(); }, 1000);
 
   go.onclick = async function () {
@@ -63,7 +63,7 @@
       context.createMediaStreamSource(stream).connect(node);
       node.connect(context.destination);
       send({ type: 'live' });
-      status.textContent = 'Mic is on. Go back to Sales Floor and keep this window open.';
+      status.textContent = 'Mic is on. Go back to RM Mock Call and keep this window open.';
       go.textContent = 'Mic is on';
     } catch (e) {
       status.textContent = 'Microphone did not start: ' + e.message;
