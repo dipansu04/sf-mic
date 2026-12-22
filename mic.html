@@ -4,20 +4,33 @@
 <meta charset="utf-8">
 <title>RM Mock Call - microphone</title>
 <style>
-  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 0 32px; box-sizing: border-box; font: 17px/1.5 system-ui, sans-serif; color: #222; }
-  h1 { margin: 0; font-size: 26px; }
-  p { margin: 0; }
-  button { font: inherit; font-weight: 700; background: #fd3753; color: #fff; border: 0; border-radius: 16px; min-height: 58px; cursor: pointer; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: #fff; color: #23232b; font: 14px/1.45 system-ui, sans-serif; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 12px 22px; border-bottom: 1px solid #ecebef; font-weight: 700; }
+  header span { font-size: 12px; font-weight: 500; color: #6b6b76; }
+  main { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; padding: 16px 22px; text-align: center; }
+  .mic { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: #fff0f2; color: #fd3753; }
+  body.on .mic { background: #fd3753; color: #fff; }
+  p { margin: 0; min-height: 40px; max-width: 320px; }
+  button { font: inherit; font-weight: 700; width: 100%; max-width: 320px; min-height: 44px; border: 0; border-radius: 10px; background: #fd3753; color: #fff; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #23232b; outline-offset: 2px; }
   button:disabled { opacity: .5; cursor: default; }
-  .bar { height: 8px; border-radius: 4px; background: #f3cdd3; overflow: hidden; }
-  .bar i { display: block; height: 100%; background: #fd3753; transform: scaleX(0); transform-origin: left; }
+  body.on button { display: none; }
+  .bar { width: 100%; max-width: 320px; height: 6px; border-radius: 3px; background: #f4e3e6; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: #fd3753; transform: scaleX(0); transform-origin: left; transition: transform .1s linear; }
+  footer { margin: 0 22px 16px; padding: 10px 12px; border: 1px solid #ffc9d1; border-left: 4px solid #fd3753; border-radius: 8px; background: #fff7f8; font-size: 13px; }
+  footer b { display: block; }
 </style>
 </head>
 <body>
-  <h1>Microphone</h1>
-  <p id="status">Connecting to RM Mock Call.</p>
-  <button id="go" disabled>Start microphone</button>
-  <div class="bar"><i id="level"></i></div>
+  <header>RM Mock Call <span>Microphone</span></header>
+  <main>
+    <div class="mic" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+    <p id="status" role="status">Connecting to RM Mock Call.</p>
+    <button id="go" disabled>Start microphone</button>
+    <div class="bar" aria-hidden="true"><i id="level"></i></div>
+  </main>
+  <footer><b>Do not close this window</b>Closing it cuts your mic during the call. It closes by itself when the call ends.</footer>
 <script>
   // Only Apps Script pages may talk to this window, and nothing is heard until the button is pressed.
   const APP_ORIGIN = /^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/;
@@ -63,8 +76,8 @@
       context.createMediaStreamSource(stream).connect(node);
       node.connect(context.destination);
       send({ type: 'live' });
-      status.textContent = 'Mic is on. Go back to RM Mock Call and keep this window open.';
-      go.textContent = 'Mic is on';
+      status.textContent = 'Mic is on. Go back to RM Mock Call and start talking.';
+      document.body.classList.add('on');
     } catch (e) {
       status.textContent = 'Microphone did not start: ' + e.message;
       send({ type: 'error', name: e.name });
